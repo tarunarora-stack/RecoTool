@@ -2,6 +2,33 @@ import streamlit as st
 import pandas as pd
 import re
 
+import streamlit as st
+
+# ------------------ LOGIN SYSTEM ------------------
+APP_PASSWORD = "zatca2025"   # change to your internal password
+
+def login_screen():
+    st.title("🔐 ZATCA Reconciliation Tool Login")
+
+    pwd = st.text_input("Enter Password", type="password")
+    if st.button("Login"):
+        if pwd == APP_PASSWORD:
+            st.session_state["authenticated"] = True
+        else:
+            st.error("Incorrect password")
+
+# Initialize session state
+if "authenticated" not in st.session_state:
+    st.session_state["authenticated"] = False
+
+# If not logged-in → show login screen only
+if not st.session_state["authenticated"]:
+    login_screen()
+    st.stop()
+
+# ------------------ END LOGIN SYSTEM ------------------
+
+
 st.set_page_config(page_title="ZATCA vs DB Compare V5", layout="wide")
 st.title("ZATCA vs DB Comparison — Version 5 (Normalized & Debuggable)")
 st.write("Left: ZATCA file — Right: DB file. Use the debug invoice box to test specific invoice numbers.")
